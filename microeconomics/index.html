@@ -465,4 +465,5 @@ document.querySelectorAll('header p,main p,main li,figcaption,footer').forEach(e
 const toc=$('toc'),wide=matchMedia('(min-width:960px)'),st=()=>{toc.open=wide.matches};st();wide.addEventListener('change',st);
 toc.addEventListener('click',e=>{if(e.target.tagName==='A'&&!wide.matches)toc.open=false});
 </script>
+<script src="../kb.js"></script>
 </body></html>

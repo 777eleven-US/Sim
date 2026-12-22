@@ -1,7 +1,7 @@
 // Keeps a copy of the trainer on the device so the Home Screen icon opens with no internet.
 // Online: always asks the site for the newest page, past the browser's own saved copy, so links need no ?v= tag. Offline or slow: uses the copy.
 const CACHE='chair-flying-v1';
-self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./'])).catch(()=>{}).then(()=>self.skipWaiting()))});
+self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./','./kb.js'])).catch(()=>{}).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
   const req=e.request;
