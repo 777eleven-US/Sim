@@ -179,14 +179,14 @@ td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;fon
 #lib:hover .g1,#lib:focus-visible .g1{transform:translateY(-5px)}
 #lib:hover .g3,#lib:focus-visible .g3{transform:translateY(4px)}
 #lib[hidden]{display:none}
-#mus{position:absolute;left:calc(var(--tx,1400)/16*1%);top:calc(var(--ty,60)/12.8*1%);width:max(4.7%,26px);transform:translate(-50%,-100%);transform-origin:50% 100%;padding:0;border:0;background:none;transition:transform .18s;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#mus{position:absolute;left:calc(var(--tx,1400)/16*1%);top:calc(var(--my,28)/12.8*1%);width:max(4.9%,28px);transform:translate(-50%,-117%);transform-origin:50% 100%;padding:0;border:0;background:none;transition:transform .18s;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #mus::before{content:"";position:absolute;left:50%;top:50%;width:max(100%,48px);height:max(100%,44px);transform:translate(-50%,-50%)}
 #mus svg{position:relative;display:block;width:100%;height:auto;overflow:hidden}
-#mus:hover,#mus:focus-visible{transform:translate(-50%,-100%) scale(1.12)}
-#mus:active{transform:translate(-50%,-100%) scale(.96)}
+#mus:hover,#mus:focus-visible{transform:translate(-50%,-117%) scale(1.12)}
+#mus:active{transform:translate(-50%,-117%) scale(.96)}
 #mus:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:6px}
 #mus[hidden]{display:none}
-@media(max-height:480px){#lib{width:16px}}
+@media(max-height:480px){#lib{width:16px}#mus{width:22px}}
 #mus .wv{transform-box:fill-box;transform-origin:center;transition:transform .22s}
 #mus:hover .wv:nth-of-type(odd),#mus:focus-visible .wv:nth-of-type(odd){transform:scaleY(1.18)}
 #mus:hover .wv:nth-of-type(even),#mus:focus-visible .wv:nth-of-type(even){transform:scaleY(.82)}
@@ -228,7 +228,7 @@ body.mus{padding-bottom:calc(52px + env(safe-area-inset-bottom))}
 /* tablet: slimmer page sides, so the panel gets the width */
 @media(min-width:760px) and (max-width:1180px){.band{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}}
 /* phone: the panel runs the full width of the screen */
-@media(max-width:759px){.main .ph{margin-inline:calc(-10px - max(4vw,16px));border-radius:0}#lib{width:17px}}
+@media(max-width:759px){.main .ph{margin-inline:calc(-10px - max(4vw,16px));border-radius:0}#lib{width:17px}#mus{width:23px}}
 /* tablet and wider: the flow tabs, panel, step, controls, numbers and pattern map fit on one screen */
 @media(min-width:760px){
 header.band{padding-top:clamp(12px,1.4vw,20px);padding-bottom:clamp(14px,1.8vw,24px)}
@@ -1714,7 +1714,7 @@ function applyView(){
   $('xrb').hidden=!ph;$('xrb').setAttribute('aria-pressed',String(!!S.xray));$('ph').classList.toggle('solid',!S.xray);
   $('lbb').hidden=!ph;$('lbb').setAttribute('aria-pressed',String(!!S.labels));
   const im=$('phi'),pn=PAN[S.ac];if(ph&&im.dataset.on!==S.ac&&pn[0]&&pn[0].length>99){im.src=pn[0];im.alt='Instrument panel of a '+pn[1]+', with the active control ringed';if(xr0===null)xr0=$('phx').innerHTML;$('phx').innerHTML=S.ac==='172F'?'<image href="'+window.PANELX+'" x="0" y="0" width="1600" height="1280" preserveAspectRatio="none"/><g transform="scale('+KF+') translate(0 101)"><radialGradient id="blk3" cx=".62" cy=".4" r=".75"><stop offset="0" stop-color="#363c46"/><stop offset=".55" stop-color="#20252d"/><stop offset="1" stop-color="#14181f"/></radialGradient><circle cx="955.5" cy="605" r="64" fill="url(#blk3)"/><circle cx="953" cy="768.5" r="62" fill="url(#blk3)"/>'+CARDF+'</g>':xr0;im.dataset.on=S.ac}
-  const lb=$('lib'),sm=S.ac==='172F'?[882,42]:[908,33];if(PAN[S.ac]&&$('vw').dataset.on!==S.ac){$('vw').src=VIEWOUT[S.ac];$('vw').dataset.on=S.ac}lb.style.setProperty('--mx',sm[0]);lb.style.setProperty('--my',sm[1]);{const t=S.ac==='172F'?[1330,59.5]:[1440,54];$('mus').style.setProperty('--tx',t[0]);$('mus').style.setProperty('--ty',t[1])}$('sky').style.backgroundImage='url('+(S.ac==='172F'?SKY[1]:SKY[0])+')'
+  const lb=$('lib'),sm=S.ac==='172F'?[882,42]:[908,33];if(PAN[S.ac]&&$('vw').dataset.on!==S.ac){$('vw').src=VIEWOUT[S.ac];$('vw').dataset.on=S.ac}lb.style.setProperty('--mx',sm[0]);lb.style.setProperty('--my',sm[1]);{const t=S.ac==='172F'?[1330,0]:[1440,0];$('mus').style.setProperty('--tx',t[0]);$('mus').style.setProperty('--my',sm[1])}$('sky').style.backgroundImage='url('+(S.ac==='172F'?SKY[1]:SKY[0])+')'
 }
 const pickFind=n=>{const m=S.find.miss,pool=Object.keys(HS2).filter(k=>HS2[k].q),out=[],wt=k=>1+2*(m[k]||0);
   while(out.length<n&&pool.length){let r=Math.random()*pool.reduce((a,k)=>a+wt(k),0),ix=pool.length-1;for(let i=0;i<pool.length;i++){r-=wt(pool[i]);if(r<=0){ix=i;break}}out.push(pool.splice(ix,1)[0])}
