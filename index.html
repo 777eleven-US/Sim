@@ -21,7 +21,7 @@
    COLOUR cockpit band #15181c with white ink and the magenta course-line accent, real instrument arc colours. Lower band white, night #0d0f12
    TYPE Barlow Semi Condensed 600 placard + Barlow text
    LAYOUT laptop, panel left 3/5 with callout, controls, config and pattern right. Phone, title, panel, callout, sticky Back/Next, then log, debrief, radio, checklist, numbers */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0f12);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#525c66,#a3acb6);--line:light-dark(#dde2e7,#262b31);--edge:light-dark(#8e98a3,#5b646e);--mag:light-dark(#b8106f,#ff5cb4);--onmag:light-dark(#ffffff,#1a0610);--ck:#15181c;--ck2:#1f2329;--ckink:#f1f3f5;--ckmute:#a9b2bc;--hot:#ff3fa4;--rad:#efb35c;--radl:light-dark(#b87a14,#efb35c)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0f12);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#525c66,#a3acb6);--line:light-dark(#dde2e7,#262b31);--edge:light-dark(#8e98a3,#5b646e);--mag:light-dark(#b8106f,#ff5cb4);--onmag:light-dark(#ffffff,#1a0610);--ck:#15181c;--ck2:#1f2329;--ckink:#f1f3f5;--ckmute:#a9b2bc;--hot:#ff3fa4;--rad:#efb35c;--radl:light-dark(#94600a,#efb35c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -68,12 +68,12 @@ h1{font-weight:700;font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacin
 .say span{display:block;font-size:13px;color:var(--ckmute)}
 #ph svg .pl.fz text{font-family:"Barlow Semi Condensed","Avenir Next Condensed","Arial Narrow","Liberation Sans Narrow",sans-serif;font-weight:500!important;letter-spacing:.06em;fill:#98a2ab!important}
 #ph svg .pl.qz text{fill:#bcc4cc!important}
-.say.rad{background:color-mix(in srgb,var(--rad) 13%,var(--ck));box-shadow:inset 4px 0 0 var(--rad);padding-left:18px}
-.say.rad span{color:var(--rad);font-weight:600}
+.say.rad .sk{color:var(--rad)}
 .br{display:block;font-style:normal;padding-left:1.1em;text-indent:-1.1em}
 .br i{display:inline-block;max-width:100%;font-style:normal;text-indent:0}
 .rq{font-style:normal;color:var(--rad)}
-#list small.rl{margin-top:4px;padding-left:10px;border-left:3px solid var(--radl);color:var(--ink)}
+#list small.rl{margin-top:4px;color:var(--ink)}
+#list .rl .sk{color:var(--radl)}
 #list .rl u{display:block;text-decoration:none;color:var(--mute);font-size:13px}
 .say[hidden],.b[hidden],.cue[hidden],.brief[hidden]{display:none}
 .hot{color:var(--hot)}
@@ -870,7 +870,7 @@ if(!S.sh){applySheet();S.sh=1;S.ts=Date.now()}
 const breaths=t=>{const L={C:19,c:10,F:9,T:9},len=x=>x.replace(/\{(\w)\}/g,(m,k)=>'x'.repeat(L[k]||2)).length,p=t.split(', '),o=[];let own=false;
   p.forEach((x,i)=>{const last=o.length-1;if(i===1&&x==='{C}'&&/ (traffic|Tower|Ground)$/.test(p[0])){o[last]+=', '+x;own=true}
     else if(i&&!own&&x!=='{F}'&&len(o[last]+', '+x)<=37){o[last]+=', '+x}else{o.push(x);own=x==='{C}'}});return o};
-const script=t=>breaths(t).map(x=>{const p=x.split(', ');return `<i class="br">${p.map((y,i)=>`<i>${fill(y,'html')}${i<p.length-1?',':''}</i>`).join(' ')}</i>`}).join(' ');
+const script=t=>breaths(t).map(x=>{const p=x.split(', ');return `<i class="br">${p.map((y,i)=>`<i${/^\{[CcFT]\}( (traffic|Tower|Ground))?$/.test(y)?'':' class="sk"'}>${fill(y,'html')}${i<p.length-1?',':''}</i>`).join(' ')}</i>`}).join(' ');
 // a phrase too wide for a narrow card gets smaller type before it is allowed to break
 const fitSay=()=>{const q=$('sayq');if(!q)return;q.style.fontSize='';const P=[...q.querySelectorAll('.br i')];if(!P.length||!q.offsetWidth)return;let fs=parseFloat(getComputedStyle(q).fontSize);const tall=()=>P.some(e=>e.offsetHeight>fs*2);while(fs>11.5&&tall()){fs-=.5;q.style.fontSize=fs+'px'}};
 const spoken2=t=>t.replace(/“[^”]*\{[cC]\}[^”]*”/g,'<em class="rq">$&</em>');   // my own words inside a curveball answer
