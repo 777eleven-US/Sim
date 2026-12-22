@@ -179,13 +179,16 @@ td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;fon
 #lib:hover .g1,#lib:focus-visible .g1{transform:translateY(-5px)}
 #lib:hover .g3,#lib:focus-visible .g3{transform:translateY(4px)}
 #lib[hidden]{display:none}
-#mus{position:absolute;left:calc((var(--mx,937) + 215)/16*1%);top:calc(var(--my,28)/12.8*1%);width:max(2.5%,16px);padding:0;border:0;background:none;transform:translate(-50%,-112%);transition:transform .18s;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#mus{position:absolute;left:calc((var(--mx,937) + 215)/16*1%);top:calc(var(--my,28)/12.8*1%);width:max(3.3%,20px);padding:0;border:0;background:none;transform:translate(-50%,-112%);transition:transform .18s;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #mus::before{content:"";position:absolute;left:50%;top:50%;width:max(100%,48px);height:max(100%,44px);transform:translate(-50%,-50%)}
 #mus svg{position:relative;display:block;width:100%;height:auto;overflow:visible}
 #mus:hover,#mus:focus-visible{transform:translate(-50%,-118%) scale(1.08)}
 #mus:active{transform:translate(-50%,-112%) scale(.96)}
 #mus:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:6px}
 #mus[hidden]{display:none}
+#mus .wv{transform-box:fill-box;transform-origin:center;transition:transform .22s}
+#mus:hover .wv:nth-of-type(odd),#mus:focus-visible .wv:nth-of-type(odd){transform:scaleY(1.18)}
+#mus:hover .wv:nth-of-type(even),#mus:focus-visible .wv:nth-of-type(even){transform:scaleY(.82)}
 #mbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;justify-content:center;align-items:center;padding:4px 8px calc(4px + env(safe-area-inset-bottom));background:var(--ck);border-top:1px solid #3a4149;transition:transform .2s}
 #mbar iframe{display:block;flex:0 1 700px;min-width:0;height:42px;border:0;color-scheme:light}
 #mbar button{flex:none;width:44px;height:44px;border:0;background:none;color:var(--ckink);font:500 22px/1 Barlow,system-ui,sans-serif;cursor:pointer}
@@ -220,11 +223,11 @@ body.mus{padding-bottom:calc(52px + env(safe-area-inset-bottom))}
 #phl .lit.h text,#phl .lit.g text{fill:#ff5cb4}
 #phl .lit.e text,#phl .lit.n text{fill:#4fd2f5}
 /* lit, tapped and found placards keep their plain plate: the ring already marks the control */
-@media(prefers-reduced-motion:reduce){.phw,#lib,#lib .gl,#mus,#mbar{transition:none}}
+@media(prefers-reduced-motion:reduce){.phw,#lib,#lib .gl,#mus,#mus .wv,#mbar{transition:none}}
 /* tablet: slimmer page sides, so the panel gets the width */
 @media(min-width:760px) and (max-width:1180px){.band{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}}
 /* phone: the panel runs the full width of the screen */
-@media(max-width:759px){.main .ph{margin-inline:calc(-10px - max(4vw,16px));border-radius:0}#lib{width:17px}#mus{width:13px}}
+@media(max-width:759px){.main .ph{margin-inline:calc(-10px - max(4vw,16px));border-radius:0}#lib{width:17px}#mus{width:17px}}
 /* tablet and wider: the flow tabs, panel, step, controls, numbers and pattern map fit on one screen */
 @media(min-width:760px){
 header.band{padding-top:clamp(12px,1.4vw,20px);padding-bottom:clamp(14px,1.8vw,24px)}
@@ -386,7 +389,7 @@ header.band .fsub{grid-column:1/-1;order:3;margin-top:2px}
             <svg id="phl" viewBox="0 0 1600 1280" aria-hidden="true"></svg>
             <svg id="pho" viewBox="0 0 1600 1280" aria-hidden="true"></svg>
             <a id="lib" href="https://777eleven-us.github.io/Sim/library/" aria-label="Study library" title="Study library"><svg viewBox="4 0 112 86" aria-hidden="true"><defs><linearGradient id="lkA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f86ab" stop-opacity=".95"/><stop offset="1" stop-color="#0f3553" stop-opacity=".95"/></linearGradient><linearGradient id="lkB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2c678a" stop-opacity=".9"/><stop offset="1" stop-color="#0b2a44" stop-opacity=".92"/></linearGradient></defs><g class="gl g3"><path d="M8 56L60 78L60 84L8 62Z" fill="#1d4a6b" fill-opacity=".92"/><path d="M112 56L60 78L60 84L112 62Z" fill="#0e2c45" fill-opacity=".95"/><path d="M60 34L112 56L60 78L8 56Z" fill="url(#lkB)"/><path d="M8 56L60 78L112 56" fill="none" stroke="#e9fbff" stroke-width="2.6" stroke-linejoin="round"/><path d="M8 56L60 34L112 56" fill="none" stroke="#a9dcee" stroke-width="1.4" stroke-linejoin="round"/></g><g class="gl g2"><path d="M8 40L60 62L60 68L8 46Z" fill="#1d4a6b" fill-opacity=".92"/><path d="M112 40L60 62L60 68L112 46Z" fill="#0e2c45" fill-opacity=".95"/><path d="M60 18L112 40L60 62L8 40Z" fill="url(#lkB)"/><path d="M8 40L60 62L112 40" fill="none" stroke="#e9fbff" stroke-width="2.6" stroke-linejoin="round"/><path d="M8 40L60 18L112 40" fill="none" stroke="#a9dcee" stroke-width="1.4" stroke-linejoin="round"/></g><g class="gl g1"><path d="M8 24L60 46L60 52L8 30Z" fill="#1d4a6b" fill-opacity=".92"/><path d="M112 24L60 46L60 52L112 30Z" fill="#0e2c45" fill-opacity=".95"/><path d="M60 2L112 24L60 46L8 24Z" fill="url(#lkA)"/><path d="M8 24L60 46L112 24" fill="none" stroke="#e9fbff" stroke-width="2.6" stroke-linejoin="round"/><path d="M8 24L60 2L112 24" fill="none" stroke="#a9dcee" stroke-width="1.4" stroke-linejoin="round"/><g fill="none" stroke="#f4fdff" stroke-width="3" stroke-linecap="round"><path d="M36 25L62 14M47 30L83 15M59 35L78 27"/></g></g></svg></a>
-            <button type="button" id="mus" aria-label="Background music" title="Background music" aria-expanded="false" aria-controls="mbar"><svg viewBox="6 4 84 92" aria-hidden="true"><defs><linearGradient id="mnA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f86ab"/><stop offset="1" stop-color="#0b2a44"/></linearGradient></defs><path d="M34 20L84 8V70A13 10 0 1 1 74 60.500V30L44 37V82A13 10 0 1 1 34 72.500Z" transform="translate(3 4)" fill="#0b2a44"/><path d="M34 20L84 8V70A13 10 0 1 1 74 60.500V30L44 37V82A13 10 0 1 1 34 72.500Z" fill="url(#mnA)" stroke="#e9fbff" stroke-width="2.600" stroke-linejoin="round"/></svg></button>
+            <button type="button" id="mus" aria-label="Background music" title="Background music" aria-expanded="false" aria-controls="mbar"><svg viewBox="2 0 114 92" aria-hidden="true"><defs><linearGradient id="mnA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7ba3"/><stop offset="1" stop-color="#0b2a44"/></linearGradient></defs><g class="wv"><path d="M19 35l6 -6V55l-6 6Z" fill="#0b2a44"/><path d="M6 35l6 -6h13l-6 6Z" fill="#c9f1ff"/><path d="M6 35h13V61h-13Z" fill="url(#mnA)" stroke="#e9fbff" stroke-width="2.200" stroke-linejoin="round"/></g><g class="wv"><path d="M40 22l6 -6V68l-6 6Z" fill="#0b2a44"/><path d="M27 22l6 -6h13l-6 6Z" fill="#c9f1ff"/><path d="M27 22h13V74h-13Z" fill="url(#mnA)" stroke="#e9fbff" stroke-width="2.200" stroke-linejoin="round"/></g><g class="wv"><path d="M61 9l6 -6V81l-6 6Z" fill="#0b2a44"/><path d="M48 9l6 -6h13l-6 6Z" fill="#c9f1ff"/><path d="M48 9h13V87h-13Z" fill="url(#mnA)" stroke="#e9fbff" stroke-width="2.200" stroke-linejoin="round"/></g><g class="wv"><path d="M82 26l6 -6V64l-6 6Z" fill="#0b2a44"/><path d="M69 26l6 -6h13l-6 6Z" fill="#c9f1ff"/><path d="M69 26h13V70h-13Z" fill="url(#mnA)" stroke="#e9fbff" stroke-width="2.200" stroke-linejoin="round"/></g><g class="wv"><path d="M103 38l6 -6V52l-6 6Z" fill="#0b2a44"/><path d="M90 38l6 -6h13l-6 6Z" fill="#c9f1ff"/><path d="M90 38h13V58h-13Z" fill="url(#mnA)" stroke="#e9fbff" stroke-width="2.200" stroke-linejoin="round"/></g></svg></button>
           </div></div>
         </div>
         <p class="phc" id="phc" aria-live="polite" hidden></p>
