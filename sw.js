@@ -5,7 +5,7 @@ self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.add
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
   const req=e.request;
-  if(req.method!=='GET'||!/^https?:/.test(req.url))return;
+  if(req.method!=='GET'||!/^https?:/.test(req.url)||/\.mp4$/.test(new URL(req.url).pathname))return;   // video streams in pieces, straight from the site
   e.respondWith((async()=>{
     const cache=await caches.open(CACHE);
     const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),4000);
