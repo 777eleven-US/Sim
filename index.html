@@ -189,13 +189,13 @@ td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;fon
 #mus .wv{transform-box:fill-box;transform-origin:center;transition:transform .22s}
 #mus:hover .wv:nth-of-type(odd),#mus:focus-visible .wv:nth-of-type(odd){transform:scaleY(1.18)}
 #mus:hover .wv:nth-of-type(even),#mus:focus-visible .wv:nth-of-type(even){transform:scaleY(.82)}
-#mbar{position:fixed;right:calc(16px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;width:256px;border-radius:10px;background:#333;box-shadow:0 0 0 1px #4a5158,0 6px 20px #0008;transition:transform .2s,opacity .2s}
-#mbar iframe{display:block;width:100%;height:120px;border:0;border-radius:10px;color-scheme:light}
-#mbar button{position:absolute;right:-12px;top:-14px;width:30px;height:30px;padding:0;border:1px solid #4a5158;border-radius:50%;background:var(--ck);color:var(--ckink);font:500 19px/1 Barlow,system-ui,sans-serif;cursor:pointer}
-#mbar button::before{content:"";position:absolute;inset:-8px}
+#mbar{position:fixed;right:calc(16px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;width:226px;border-radius:8px;background:#333;box-shadow:0 0 0 1px #4a5158,0 6px 20px #0008;transition:transform .2s,opacity .2s}
+#mbar iframe{display:block;width:100%;height:42px;border:0;border-radius:8px;color-scheme:light}
+#mbar button{position:absolute;right:-10px;top:-14px;width:24px;height:24px;padding:0;border:1px solid #4a5158;border-radius:50%;background:var(--ck);color:var(--ckink);font:500 16px/1 Barlow,system-ui,sans-serif;cursor:pointer}
+#mbar button::before{content:"";position:absolute;inset:-14px -10px -4px -14px}
 #mbar.off{transform:translateY(calc(100% + 40px));opacity:0;pointer-events:none}
 #mbar[hidden]{display:none}
-body.mus{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+body.mus{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 #pho rect,#pho path{vector-effect:non-scaling-stroke;fill:none}
 #pho .hr{stroke:#ff3fa4;stroke-width:3.5;fill:rgba(255,63,164,.16)}
 #pho .er{stroke:#59d8ff;stroke-width:3;stroke-dasharray:7 5}
@@ -1940,7 +1940,7 @@ $('fdb').addEventListener('click',()=>{if(fd)fdQuit();else fdStart()});
 // Background music: the artist's own Bandcamp player. Nothing loads from Bandcamp until the icon is tapped.
 // Icon opens the bar, then tucks it away and brings it back with the music still going. The x stops it
 {const mb=$('mbar'),mi=$('mus'),show=on=>{mb.classList.toggle('off',!on);mb.inert=!on;document.body.classList.toggle('mus',on);mi.setAttribute('aria-expanded',on)};
-mi.addEventListener('click',()=>{if(mb.hidden){const f=document.createElement('iframe');f.title='Wisdom Work, by Byron Metcalf with Steve Roach, on Bandcamp';f.allow='autoplay';f.referrerPolicy='no-referrer';f.src='https://bandcamp.com/EmbeddedPlayer/size=large/bgcol=333333/linkcol=ffffff/tracklist=false/artwork=none/track=295168823/transparent=true/';mb.prepend(f);mb.hidden=false;show(true)}else show(mb.classList.contains('off'))});
+mi.addEventListener('click',()=>{if(mb.hidden){const f=document.createElement('iframe');f.title='Wisdom Work, by Byron Metcalf with Steve Roach, on Bandcamp';f.allow='autoplay';f.referrerPolicy='no-referrer';f.src='https://bandcamp.com/EmbeddedPlayer/size=small/bgcol=333333/linkcol=ffffff/artwork=none/track=295168823/transparent=true/';mb.prepend(f);mb.hidden=false;show(true)}else show(mb.classList.contains('off'))});
 $('mbx').addEventListener('click',()=>{const f=mb.querySelector('iframe');if(f)f.remove();show(false);mb.hidden=true;mi.focus({preventScroll:true})})}
 $('ph').addEventListener('click',e=>{if(e.target.closest('#lib,#mus'))return;const r=$('phi').getBoundingClientRect();if(!r.width||!r.height)return;const x=(e.clientX-r.left)/r.width*IW,y=(e.clientY-r.top)/r.height*IH,hit=hitAt(x,y);if(fd){fdTap(x,y,hit);return}tapN=hit;drawPhoto()});
 const hIdx=()=>F.findIndex(f=>f.id===location.hash.slice(1));
