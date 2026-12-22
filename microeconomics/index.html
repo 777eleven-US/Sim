@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Microeconomics, 1 market at a time</title>
+<meta name="description" content="Plain notes on microeconomics. Supply and demand, elasticity, surplus, taxes, market failure, costs and market structures, with graphs you can move.">
+<style>:root{--paper:#fff;--panel:#f5f3ee;--ink:#1a1a1a;--soft:#5a5a5a;--rule:#d5cfc0;--navy:#1b2a4a;--gold:#8a6b1c;--dem:#1b2a4a;--sup:#8a6b1c;--loss:#9b3b3b;--gov:#6b7280;--link:#1b2a4a;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--paper:#131822;--panel:#1c2331;--ink:#e8e6e0;--soft:#aab0bb;--rule:#38435a;--navy:#c9d6ef;--gold:#d3b566;--dem:#c9d6ef;--sup:#d3b566;--loss:#e29090;--gov:#a9b2bf;--link:#c9d6ef}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:19px/1.55 "Times New Roman",Times,Georgia,serif;font-variant-numeric:lining-nums}
+.page{max-width:1080px;margin:0 auto;padding:0 20px 80px}
+header{margin-top:26px;padding:16px 0 12px;text-align:center;border-top:1px solid var(--gold);border-bottom:3px solid var(--navy)}
+h1,h2,h3{color:var(--navy);line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(2rem,6.5vw,2.8rem);margin:0 0 6px}
+header p{margin:0 auto;max-width:36em}.sub{font-style:italic;color:var(--soft);text-wrap:balance}.lib{margin-top:8px;font-size:1rem}
+h2{font-size:1.7rem;margin:0 0 10px;padding-top:22px;border-top:1px solid var(--gold)}
+h3{font-size:1.22rem;margin:34px 0 6px}
+p{margin:0 0 14px}
+main{max-width:44rem;min-width:0}
+section{margin-top:52px}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.d{color:var(--dem);font-weight:bold}.s{color:var(--sup);font-weight:bold}
+.key{border-left:3px solid var(--gold);padding:2px 0 2px 14px;margin:16px 0;font-weight:bold;color:var(--navy)}
+.bro{margin:22px 0 0;font-size:1rem}
+ul,ol{margin:0 0 14px;padding-left:1.3em}li{margin:4px 0}
+nav summary{cursor:pointer;font-weight:bold;color:var(--navy);padding:12px 0;min-height:44px}
+nav ol{list-style:none;margin:0;padding:0 0 10px}
+nav a{display:block;padding:9px 0;color:var(--navy);text-decoration:none}
+nav a:hover{text-decoration:underline;text-underline-offset:4px}
+nav{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--gold);margin:0 -20px;padding:0 20px}
+@media(min-width:960px){
+ .cols{display:grid;grid-template-columns:210px minmax(0,1fr);gap:56px;align-items:start}
+ nav{border:0;margin:0;padding:24px 0 0}nav summary{display:none}html{scroll-padding-top:16px}
+}
+figure{margin:18px 0 22px}
+svg{display:block;width:100%;max-width:520px;height:auto}
+svg text{font:15px "Times New Roman",Times,Georgia,serif;fill:var(--ink);stroke:var(--bg,var(--paper));stroke-width:3px;paint-order:stroke}
+svg text.l,figure svg text{stroke-width:0}
+svg text.d{fill:var(--dem);font-weight:bold}svg text.s{fill:var(--sup);font-weight:bold}svg text.m{fill:var(--soft)}svg text.l{fill:var(--loss);font-weight:bold}
+figcaption{font-size:1rem;line-height:1.45;color:var(--soft);margin-top:8px;max-width:520px}
+.lab{--bg:var(--panel);background:var(--panel);border:1px solid var(--rule);padding:18px;margin:22px 0}
+.lab h3{margin-top:0;border-bottom:1px solid var(--gold);padding-bottom:5px}
+.modes{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--navy);max-width:520px;margin:12px 0}
+.modes button{font:inherit;font-size:1rem;min-height:46px;padding:4px;border:0;border-left:1px solid var(--navy);background:none;color:var(--navy);cursor:pointer}
+.modes button:first-child{border-left:0}
+.modes button[aria-pressed=true]{background:var(--navy);color:var(--paper)}
+.ctl{display:grid;grid-template-columns:7.2em 1fr 3.4em;align-items:center;gap:10px;max-width:520px;min-height:46px}
+.ctl[hidden]{display:none}
+.ctl output{text-align:right;font-weight:bold}
+input[type=range]{width:100%;accent-color:var(--navy);height:28px;margin:0}
+.say{font-weight:bold;color:var(--navy);margin:12px 0;min-height:3.2em;max-width:520px}
+.plain{font:inherit;min-height:46px;padding:6px 16px;border:1px solid var(--navy);background:none;color:var(--navy);cursor:pointer;margin-top:8px}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;max-width:520px;margin:0}
+.nums div{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--rule);padding:7px 0}
+@media(max-width:479px){.nums{grid-template-columns:1fr}}
+.nums dt{color:var(--soft)}.nums dd{margin:0;font-weight:bold}
+.scroll{overflow-x:auto;margin:14px 0 20px}
+table{border-collapse:collapse;width:100%;font-size:1rem;line-height:1.4}
+th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--rule)}
+th{color:var(--navy)}thead th{border-bottom:2px solid var(--navy)}
+.num th:not(:first-child),.num td:not(:first-child){text-align:right}
+.wide{min-width:560px}
+.elas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;max-width:420px}
+.elas label{font-size:1rem;color:var(--soft)}
+input[type=number],input[type=search]{font:inherit;width:100%;min-height:46px;padding:6px 10px;border:1px solid var(--soft);background:var(--paper);color:var(--ink);border-radius:0;display:block}
+details.q{border-bottom:1px solid var(--rule)}
+details.q summary{cursor:pointer;padding:12px 0;font-weight:bold;color:var(--navy)}
+details.q p{padding-left:1.1em}
+dl.gl dt{font-weight:bold;color:var(--navy);margin-top:14px}dl.gl dd{margin:0}
+footer{margin-top:60px;border-top:1px solid var(--gold);padding-top:14px;font-size:1rem;color:var(--soft);max-width:44rem}
+@media print{nav,.modes,.ctl,.plain,input,.bro,.lib{display:none!important}.lab{background:none;padding:0;border:0}figure,table,.lab{break-inside:avoid}h2,h3{break-after:avoid}p{orphans:3;widows:3}body{font-size:11pt}}
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+<h1>Microeconomics, 1 market at a time</h1>
+<p class="sub">1 small firewood market carries most of this page. Learn its numbers once and they return in taxes, pollution, costs and competition</p>
+<p class="lib">Part of the <a href="../library/">Sound Decisions study library</a></p>
+</header>
+<div class="cols">
+<nav aria-label="Contents"><details id="toc"><summary>Contents</summary><ol>
+<li><a href="#lab">Market graph</a></li>
+<li><a href="#p1">1. Choices</a></li>
+<li><a href="#p2">2. Supply & demand</a></li>
+<li><a href="#p3">3. Elasticity</a></li>
+<li><a href="#p4">4. Surplus & government</a></li>
+<li><a href="#p5">5. Market failure</a></li>
+<li><a href="#p6">6. Costs & profit</a></li>
+<li><a href="#p7">7. Market structures</a></li>
+<li><a href="#p8">8. Perfect & imperfect</a></li>
+<li><a href="#formulas">Formulas</a></li>
+<li><a href="#check">Review</a></li>
+<li><a href="#terms">Terms</a></li>
+<li><a href="../library/">Study brochures</a></li>
+</ol></details></nav>
+<main>
+
+<div class="lab" id="lab">
+<h3>The firewood market</h3>
+<p>Pick a rule, move a slider and watch where the gains go</p>
+<div class="modes" role="group" aria-label="Market rule">
+<button data-m="free" aria-pressed="true">Free</button><button data-m="tax" aria-pressed="false">Tax</button><button data-m="ceil" aria-pressed="false">Ceiling</button><button data-m="floor" aria-pressed="false">Floor</button></div>
+<div id="g-market"></div>
+<p class="say" id="say" aria-live="polite"></p>
+<label class="ctl" id="c-x" hidden><span id="x-name">Tax</span><input type="range" id="x" min="0" max="10" step="1"><output id="x-o"></output></label>
+<label class="ctl"><span class="d">Demand</span><input type="range" id="dd" min="-6" max="6" step="1" value="0"><output id="dd-o"></output></label>
+<label class="ctl"><span class="s">Supply</span><input type="range" id="ss" min="-4" max="4" step="1" value="0"><output id="ss-o"></output></label>
+<dl class="nums" id="nums"></dl>
+<button class="plain" id="reset">Reset</button>
+<noscript><p>The graphs need JavaScript turned on. The notes below read fine without it</p></noscript>
+</div>
+
+<section id="p1"><h2>1. Choices</h2>
+<p>Resources are limited and wants are not. That is scarcity, and it makes every choice a trade</p>
+<h3>Opportunity cost</h3>
+<p>The cost of a choice is the best thing you gave up for it. Spend a free Saturday cutting wood when you could have earned $120 on a job, and the wood cost you $120 plus the gas for the saw</p>
+<h3>Think at the margin</h3>
+<p>Most choices are about 1 more, not all or nothing. Do 1 more as long as the added benefit is at least the added cost</p>
+<p class="key">Keep going while marginal benefit is above marginal cost. Stop where they meet</p>
+<p>A sunk cost is money already spent that no choice can return. Leave it out. A $15 movie ticket is spent whether you stay or walk</p>
+<h3>Production possibilities frontier</h3>
+<p>The frontier shows the most of 2 goods you can make with everything you have</p>
+<figure><div id="g-ppf"></div><figcaption>On the curve, everything is at work. Inside it, something sits idle. Outside it is out of reach until you gain more workers, tools or know-how</figcaption></figure>
+<p>The curve bows out because opportunity cost rises. Here the 1st 10 bundles of firewood cost 5 loaves of bread. The next 10 cost 15, because by then the best bakers are out chopping wood</p>
+<h3>Comparative advantage</h3>
+<p>Whoever gives up less to make a thing should make it, even if someone else is faster at everything</p>
+<div class="scroll"><table class="num"><thead><tr><th>In 1 day</th><th>Firewood</th><th>or bread</th><th>1 bundle costs</th><th>1 loaf costs</th></tr></thead><tbody>
+<tr><th>Ann</th><td>6 bundles</td><td>12 loaves</td><td>2 loaves</td><td>½ bundle</td></tr>
+<tr><th>Ben</th><td>4 bundles</td><td>4 loaves</td><td>1 loaf</td><td>1 bundle</td></tr></tbody></table></div>
+<p>Ann is faster at both, which is absolute advantage. Ben still gives up less bread per bundle, so Ben cuts wood and Ann bakes. Any price between 1 and 2 loaves per bundle leaves both better off</p>
+<p class="bro"><a href="../library/#choice">1 page brochure, Choice & Cost</a></p>
+</section>
+
+<section id="p2"><h2>2. Supply & demand</h2>
+<p><span class="d">Demand</span> is how much buyers want at each price. It slopes down, since a higher price sends some buyers away. <span class="s">Supply</span> is how much sellers offer at each price. It slopes up, since a higher price covers the cost of harder-to-make units</p>
+<h3>Equilibrium</h3>
+<p>The market settles where the 2 curves cross. For firewood that is $12 and 8 bundles. Above $12 wood piles up and sellers lower the price. Below $12 buyers want more than there is and bid it up</p>
+<h3>Move along the curve, or shift it</h3>
+<p>Keep these 2 apart and the rest of the course comes easier</p>
+<ul><li>A change in the good's own price moves you along the curve. Say "quantity demanded" or "quantity supplied"</li><li>A change in anything else shifts the entire curve. Say "demand" or "supply"</li></ul>
+<div class="scroll"><table><thead><tr><th>What shifts demand</th><th>What shifts supply</th></tr></thead><tbody>
+<tr><td>Income. Up for normal goods, down for inferior goods</td><td>Input prices, such as wages and fuel</td></tr>
+<tr><td>Price of substitutes and complements</td><td>Technology</td></tr>
+<tr><td>Tastes</td><td>Taxes and subsidies on sellers</td></tr>
+<tr><td>Expected future price</td><td>Expected future price</td></tr>
+<tr><td>Number of buyers</td><td>Number of sellers</td></tr></tbody></table></div>
+<h3>What each shift does</h3>
+<div class="scroll"><table><thead><tr><th>Shift</th><th>Price</th><th>Quantity</th></tr></thead><tbody>
+<tr><td>Demand up</td><td>Up</td><td>Up</td></tr><tr><td>Demand down</td><td>Down</td><td>Down</td></tr>
+<tr><td>Supply up</td><td>Down</td><td>Up</td></tr><tr><td>Supply down</td><td>Up</td><td>Down</td></tr>
+<tr><td>Both up</td><td>Depends on size</td><td>Up</td></tr><tr><td>Both down</td><td>Depends on size</td><td>Down</td></tr>
+<tr><td>Demand up, supply down</td><td>Up</td><td>Depends on size</td></tr>
+<tr><td>Demand down, supply up</td><td>Down</td><td>Depends on size</td></tr></tbody></table></div>
+<h3>Parallel shift or fan</h3>
+<p>Add 50 units at every price and the new curve runs parallel to the old curve. Add 20% at every price and it fans out, because 20% of a large quantity is more than 20% of a small one. At 100 units the gap is 20. At 500 units it is 100</p>
+<p class="bro"><a href="../library/#market">1 page brochure, Supply & Demand</a></p>
+</section>
+
+<section id="p3"><h2>3. Elasticity</h2>
+<p>Elasticity measures how hard quantity reacts to a change in price. Drop the minus sign on demand and read the size</p>
+<div class="scroll"><table><thead><tr><th>Size</th><th>Name</th><th>Raise the price and revenue</th></tr></thead><tbody>
+<tr><td>Above 1</td><td>Elastic</td><td>Falls</td></tr><tr><td>Exactly 1</td><td>Unit elastic</td><td>Holds</td></tr><tr><td>Below 1</td><td>Inelastic</td><td>Rises</td></tr></tbody></table></div>
+<h3>Midpoint method</h3>
+<p>Divide each change by the average of its start and finish. You get the same answer going up or down</p>
+<div class="lab"><h3>Elasticity calculator</h3>
+<div class="elas"><label>Start price<input type="number" id="p1i" value="12" inputmode="decimal"></label><label>Start quantity<input type="number" id="q1i" value="8" inputmode="decimal"></label><label>New price<input type="number" id="p2i" value="14" inputmode="decimal"></label><label>New quantity<input type="number" id="q2i" value="6" inputmode="decimal"></label></div>
+<p class="say" id="esay" aria-live="polite"></p></div>
+<h3>What makes demand elastic</h3>
+<ul><li>Close substitutes exist</li><li>It is a want, not a need</li><li>It takes a big bite of the budget</li><li>The market is defined narrowly, 1 brand rather than all brands</li><li>Buyers have time to adjust</li></ul>
+<p>On a straight demand line, elasticity changes as you slide down. The upper part is elastic and the lower part is inelastic. Revenue peaks at the middle</p>
+<h3>Other elasticities</h3>
+<div class="scroll"><table><thead><tr><th>Type</th><th>Compares quantity with</th><th>Read the sign</th></tr></thead><tbody>
+<tr><td>Cross-price</td><td>Price of another good</td><td>Plus means substitutes. Minus means complements</td></tr>
+<tr><td>Income</td><td>Buyer income</td><td>Plus means normal. Minus means inferior. Above 1 is a luxury</td></tr>
+<tr><td>Supply</td><td>The good's own price</td><td>Plus. Larger when sellers have time and spare capacity</td></tr></tbody></table></div>
+<p class="bro"><a href="../library/#elasticity">1 page brochure, Elasticity</a></p>
+</section>
+
+<section id="p4"><h2>4. Surplus & government</h2>
+<h3>Who gains from a trade</h3>
+<ul><li><span class="d">Consumer surplus</span> is what a buyer would have paid minus what he did pay. Worth $6, paid $4, gained $2</li>
+<li><span class="s">Producer surplus</span> is what a seller took in minus the least he would have accepted</li></ul>
+<p>On the graph, consumer surplus sits under demand and above the price. Producer surplus sits above supply and below the price. In the free firewood market each is $32, for a total of $64. No other quantity gives more</p>
+<h3>Deadweight loss</h3>
+<p>Deadweight loss is gain that goes to no one, because a trade worth making did not happen. Money handed to someone else still counts</p>
+<h3>Price controls</h3>
+<p>A control only matters if it blocks the market price. These numbers come from the graph at the top</p>
+<div class="scroll"><table><thead><tr><th></th><th>Ceiling at $8</th><th>Floor at $15</th></tr></thead><tbody>
+<tr><th>What it is</th><td>A legal maximum</td><td>A legal minimum</td></tr>
+<tr><th>Binds when</th><td>Set below $12</td><td>Set above $12</td></tr>
+<tr><th>Buyers want</th><td>12</td><td>5</td></tr><tr><th>Sellers offer</th><td>4</td><td>11</td></tr>
+<tr><th>Result</th><td>Shortage of 8</td><td>Surplus of 6</td></tr>
+<tr><th>Bundles traded</th><td>4</td><td>5</td></tr>
+<tr><th>Deadweight loss</th><td>$16</td><td>$9</td></tr></tbody></table></div>
+<p>The smaller side always sets how much trades</p>
+<h3>Taxes</h3>
+<p>A $4 tax puts a $4 gap between what buyers pay and what sellers keep. Buyers pay $14, sellers keep $10 and trade drops from 8 to 6. Government takes in $24. The 2 trades that stopped cost society $4</p>
+<ul><li>Tax revenue still counts in society's total. It changed hands. Only the deadweight loss is gone</li>
+<li>It does not matter who sends in the check. The side that is less elastic carries more of the tax</li>
+<li>The more elastic both sides are, the bigger the deadweight loss</li></ul>
+<p class="bro"><a href="../library/#surplus">1 page brochure, Surplus & Government</a></p>
+</section>
+
+<section id="p5"><h2>5. Market failure</h2>
+<p>A market fails when price leaves out part of the cost or benefit</p>
+<h3>Externalities</h3>
+<p>An externality lands on someone outside the trade</p>
+<figure><div id="g-ext"></div><figcaption>Each bundle puts $4 of smoke on the neighbors. The market makes 8. Counting the smoke, 6 is best</figcaption></figure>
+<div class="scroll"><table><thead><tr><th></th><th>Negative</th><th>Positive</th></tr></thead><tbody>
+<tr><th>Example</th><td>Smoke, noise</td><td>Bees that pollinate the farm next door</td></tr>
+<tr><th>Left alone, the market makes</th><td>Too much</td><td>Too little</td></tr>
+<tr><th>Correction</th><td>Tax equal to the outside cost</td><td>Subsidy equal to the outside benefit</td></tr></tbody></table></div>
+<p>The same $4 tax that cost $4 in a clean market gains $4 here, because the 2 trades it stops cost more than they are worth</p>
+<h3>Bargaining</h3>
+<p>The Coase theorem says people can settle an externality on their own if property rights are clear and bargaining is cheap. The result is efficient whoever holds the right. Who holds it decides who pays. With a town full of neighbors, bargaining grows costly and a rule works better</p>
+<h3>4 kinds of goods</h3>
+<p>Ask 2 questions. Does my use leave less for you? Can you be kept out if you do not pay?</p>
+<div class="scroll"><table><thead><tr><th></th><th>Can be fenced</th><th>Open to all</th></tr></thead><tbody>
+<tr><th>Used up</th><td><strong>Private good</strong><br>Sandwich, firewood</td><td><strong>Common resource</strong><br>Ocean fish, open pasture</td></tr>
+<tr><th>Not used up</th><td><strong>Club good</strong><br>Streaming, uncrowded toll road</td><td><strong>Public good</strong><br>Storm siren, national defense</td></tr></tbody></table></div>
+<ul><li>Public goods run into free riders. People enjoy them without paying, so private firms make too few</li>
+<li>Common resources get overused, since no one owns the wear. Licenses, limits and property rights slow it down</li></ul>
+<p class="bro"><a href="../library/#failure">1 page brochure, Market Failure</a></p>
+</section>
+
+<section id="p6"><h2>6. Costs & profit</h2>
+<h3>2 kinds of profit</h3>
+<p>Explicit costs are paid in money. Implicit costs are what your own time and property could have earned elsewhere</p>
+<div class="scroll"><table class="num"><thead><tr><th>1 week</th><th>Accounting</th><th>Economic</th></tr></thead><tbody>
+<tr><td>Revenue</td><td>$1,000</td><td>$1,000</td></tr><tr><td>Explicit costs</td><td>−$600</td><td>−$600</td></tr><tr><td>Implicit costs</td><td>not counted</td><td>−$300</td></tr><tr><th>Profit</th><td><strong>$400</strong></td><td><strong>$100</strong></td></tr></tbody></table></div>
+<p>Zero economic profit is a sound result. You earn exactly what your next best choice would pay</p>
+<h3>Short run & long run</h3>
+<p>In the short run at least 1 input is fixed. A yard's rent is owed at zero output. Fuel rises with every load. In the long run everything can change, so there are no fixed costs</p>
+<p>Add workers to the same yard and each added worker brings a little less than the worker before. Those are diminishing returns, and they are why marginal cost turns up</p>
+<h3>1 firm's costs</h3>
+<div class="scroll"><table class="num" id="costs"></table></div>
+<ul><li>Average fixed cost keeps falling, as the rent is split over more units</li><li>Marginal cost crosses average variable cost and average total cost at their lowest points. When the next unit costs less than the average, it pulls the average down. When it costs more, it pulls it up</li></ul>
+<h3>Size in the long run</h3>
+<ul><li>Economies of scale. Bigger means a lower average cost</li><li>Constant returns. Size makes no difference</li><li>Diseconomies of scale. Past its best size, average cost climbs</li></ul>
+<p class="bro"><a href="../library/#cost">1 page brochure, Cost & Profit</a></p>
+</section>
+
+<section id="p7"><h2>7. Market structures</h2>
+<p class="key">Every firm picks the quantity where marginal revenue equals marginal cost</p>
+<p>What differs is how much say the firm has over price</p>
+<h3>Perfect competition</h3>
+<p>Many sellers, 1 identical product and free entry. Each firm takes the market price, so price equals marginal revenue. It produces where price equals marginal cost</p>
+<div class="lab"><h3>1 competitive firm</h3>
+<p>Move the market price and see what the firm does</p>
+<div id="g-firm"></div>
+<p class="say" id="fsay" aria-live="polite"></p>
+<label class="ctl"><span>Market price</span><input type="range" id="fp" min="5" max="18" step="0.5" value="15"><output id="fp-o"></output></label></div>
+<div class="scroll"><table><thead><tr><th>Price is</th><th>Short run</th><th>Long run</th></tr></thead><tbody>
+<tr><td>Above average total cost</td><td>Profit</td><td>New firms enter, price falls</td></tr>
+<tr><td>Equal to lowest average total cost</td><td>Break even</td><td>Settled</td></tr>
+<tr><td>Between average variable and average total cost</td><td>Loss, keep running</td><td>Firms leave, price rises</td></tr>
+<tr><td>Below average variable cost</td><td>Shut down</td><td>Leave</td></tr></tbody></table></div>
+<p>Why run at a loss? Fixed cost is owed either way. As long as price covers variable cost, running loses less than closing</p>
+<h3>Monopoly</h3>
+<p>1 seller, no close substitute and a barrier that keeps others out, such as a patent, a key resource or large scale. To sell 1 more it must lower the price on every unit, so marginal revenue sits below demand</p>
+<figure><div id="g-mono"></div><figcaption>Each unit costs $4. The monopolist stops at 8 where marginal revenue meets marginal cost, then reads the price up on demand, $12. Competition would sell 16 at $4. The trades that stopped were worth $32</figcaption></figure>
+<p>Find quantity 1st, where the 2 marginal lines cross. Then go up to demand for price</p>
+<p>Price discrimination charges people by what they will pay, such as student fares. It needs some price power, a way to tell buyers apart and no easy resale</p>
+<h3>Monopolistic competition</h3>
+<p>Many sellers with products that differ, such as restaurants. Each has a little price power. Entry brings economic profit to zero in the long run, yet price stays above marginal cost</p>
+<h3>Oligopoly</h3>
+<p>A few large sellers who watch each other. Game theory reads the standoff. Here are the weekly profits of 2 mills, A 1st and then B</p>
+<div class="scroll"><table><thead><tr><th></th><th>B prices high</th><th>B prices low</th></tr></thead><tbody>
+<tr><th>A prices high</th><td>$10, $10</td><td>$2, $14</td></tr><tr><th>A prices low</th><td>$14, $2</td><td>$5, $5</td></tr></tbody></table></div>
+<p>Whatever B does, A earns more by pricing low. B faces the same choice. Both go low and make $5, thou both could have made $10. That is the prisoner's dilemma, and it is why seller pacts come apart</p>
+<p>A dominant strategy is best no matter what the other side does. A Nash equilibrium is a spot where no player gains by moving alone</p>
+<h3>Side by side</h3>
+<div class="scroll"><table class="wide"><thead><tr><th></th><th>Perfect competition</th><th>Monopolistic competition</th><th>Oligopoly</th><th>Monopoly</th></tr></thead><tbody>
+<tr><th>Sellers</th><td>Very many</td><td>Many</td><td>A few</td><td>1</td></tr>
+<tr><th>Product</th><td>Identical</td><td>Differs</td><td>Either</td><td>No close substitute</td></tr>
+<tr><th>Entry</th><td>Free</td><td>Free</td><td>Hard</td><td>Blocked</td></tr>
+<tr><th>Price & marginal cost</th><td>Equal</td><td>Price above</td><td>Price above</td><td>Price above</td></tr>
+<tr><th>Long-run economic profit</th><td>Zero</td><td>Zero</td><td>Possible</td><td>Possible</td></tr>
+<tr><th>Example</th><td>Wheat</td><td>Restaurants</td><td>Airlines</td><td>Local water</td></tr></tbody></table></div>
+<p class="bro"><a href="../library/#structures">1 page brochure, Market Structures</a></p>
+</section>
+
+<section id="p8"><h2>8. Perfect & imperfect competition</h2>
+<p>Perfect competition has many sellers, 1 identical product, free entry and buyers who know the prices. No seller has any say, so price lands on marginal cost</p>
+<p>Imperfect competition is every market missing 1 or more of those. Each seller has some say, so price stays above marginal cost</p>
+<p class="key">The gap is price minus marginal cost</p>
+<div class="lab"><h3>Watch the gap close</h3>
+<p>Same buyers, same $4 cost. Only the number of sellers changes</p>
+<div id="g-gap"></div>
+<p class="say" id="gsay" aria-live="polite"></p>
+<label class="ctl"><span>Sellers</span><input type="range" id="gn" min="1" max="16" step="1" value="1"><output id="gn-o"></output></label>
+<dl class="nums" id="gnums"></dl></div>
+<h3>Set side by side</h3>
+<div class="scroll"><table><thead><tr><th></th><th>Perfect</th><th>Imperfect</th></tr></thead><tbody>
+<tr><th>Say over price</th><td>None</td><td>Some, up to a great deal</td></tr>
+<tr><th>Demand the firm sees</th><td>Flat at the market price</td><td>Slopes down</td></tr>
+<tr><th>Marginal revenue</th><td>Equals price</td><td>Below price</td></tr>
+<tr><th>Picks quantity where</th><td>Marginal revenue = marginal cost</td><td>Marginal revenue = marginal cost</td></tr>
+<tr><th>Price settles</th><td>At marginal cost</td><td>Above marginal cost</td></tr>
+<tr><th>Deadweight loss</th><td>None</td><td>Some</td></tr>
+<tr><th>Long-run economic profit</th><td>Zero</td><td>Zero if entry is free, possible if it is blocked</td></tr></tbody></table></div>
+<h3>What the gap costs & what it can buy</h3>
+<p>With 1 seller, buyers give up $96. Of that, $64 moves to the seller as profit and $32 goes to no one. Only the $32 is true loss</p>
+<p>A gap can also pay for variety and invention. A patent is a gap granted on purpose, for a time. Perfect competition is the yardstick that shows how large the gap is, and few real markets meet it</p>
+<p class="bro"><a href="../library/#gap">1 page brochure, Perfect & Imperfect Competition</a></p>
+</section>
+
+<section id="formulas"><h2>Formulas</h2>
+<div class="scroll"><table><tbody>
+<tr><th>Opportunity cost of 1 unit</th><td>What you give up ÷ what you gain</td></tr>
+<tr><th>Midpoint % change</th><td>(new − old) ÷ average of the 2</td></tr>
+<tr><th>Price elasticity</th><td>% change in quantity ÷ % change in price</td></tr>
+<tr><th>Total revenue</th><td>Price × quantity</td></tr>
+<tr><th>Surplus triangle</th><td>½ × base × height</td></tr>
+<tr><th>Tax revenue</th><td>Tax × quantity sold after the tax</td></tr>
+<tr><th>Total cost</th><td>Fixed cost + variable cost</td></tr>
+<tr><th>Average total cost</th><td>Total cost ÷ quantity</td></tr>
+<tr><th>Marginal cost</th><td>Change in total cost ÷ change in quantity</td></tr>
+<tr><th>Marginal revenue</th><td>Change in total revenue ÷ change in quantity</td></tr>
+<tr><th>Profit</th><td>(price − average total cost) × quantity</td></tr>
+<tr><th>Competition gap</th><td>Price − marginal cost</td></tr>
+<tr><th>Gap as a share of price</th><td>(price − marginal cost) ÷ price</td></tr>
+<tr><th>Best quantity for any firm</th><td>Marginal revenue = marginal cost</td></tr>
+<tr><th>Efficient quantity for society</th><td>Marginal social benefit = marginal social cost</td></tr>
+<tr><th>Shut down in the short run</th><td>Price below average variable cost</td></tr></tbody></table></div>
+</section>
+
+<section id="check"><h2>Review</h2>
+<p>Answer aloud, then tap the question to see the answer</p>
+<div id="qs"></div>
+</section>
+
+<section id="terms"><h2>Terms</h2>
+<label>Search terms<input type="search" id="find" autocomplete="off"></label>
+<p id="none" hidden>No term matches. Try a shorter word</p>
+<dl class="gl" id="gl"></dl>
+</section>
+</main></div>
+<footer>Study notes in plain words, with made-up numbers. The graphs use straight lines and assume the buyers who value the good most get served first. The seller slider in part 8 assumes equal sellers who each choose how much to make</footer>
+</div>
+<script>
+'use strict';
+const $=i=>document.getElementById(i),usd=n=>'$'+(Math.round(n*100)/100).toLocaleString('en-US',{minimumFractionDigits:Number.isInteger(Math.round(n*100)/100)?0:2});
+const n1=n=>String(Math.round(n*10)/10);
+const TAIL=innerWidth<480?3:4,bind=s=>{const w=s.split(' ');return w.length<7?s:w.slice(0,-TAIL).join(' ')+' '+w.slice(-TAIL).join('\u00a0')},fin=s=>bind(s.replace(/\.$/,''));
+// chart: small SVG plotter in market units
+function chart(xm,ym,xl,yl,alt){const W=360,H=290,L=46,R=12,T=22,B=38,o=[];const X=x=>L+x/xm*(W-L-R),Y=y=>H-B-y/ym*(H-T-B);
+ const c={line:(a,col,w=2.2,dash='')=>{o.push(`<polyline points="${a.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ')}" fill="none" style="stroke:var(--${col})" stroke-width="${w}" ${dash?`stroke-dasharray="${dash}"`:''}/>`);return c},
+ area:(a,col,op=.18)=>{o.push(`<polygon points="${a.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ')}" style="fill:var(--${col})" fill-opacity="${op}"/>`);return c},
+ dot:(x,y,col='ink')=>{o.push(`<circle cx="${X(x).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="4.5" style="fill:var(--${col})"/>`);return c},
+ text:(x,y,t,cl='',an='start',dx=0,dy=0)=>{o.push(`<text x="${(X(x)+dx).toFixed(1)}" y="${(Y(y)+dy).toFixed(1)}" class="${cl}" text-anchor="${an}">${t}</text>`);return c},
+ guide:(x,y)=>c.line([[0,y],[x,y],[x,0]],'soft',1,'3 3'),
+ ticks:(xs,ys)=>{xs.forEach(x=>c.text(x,0,n1(x),'m','middle',0,15));ys.forEach(y=>c.text(0,y,usd(y),'m','end',-5,4));return c},
+ put:id=>{$(id).innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${alt}">${o.join('')}<path d="M${L} ${T-6}V${H-B}H${W-R}" fill="none" style="stroke:var(--ink)" stroke-width="1.2"/><text x="4" y="11" class="m">${yl}</text><text x="${W-R}" y="${H-5}" class="m" text-anchor="end">${xl}</text></svg>`}};return c}
+
+/* market */
+let mode='free';const lim={tax:[0,10,4,'Tax per bundle'],ceil:[2,20,8,'Highest price'],floor:[4,24,15,'Lowest price']};
+function market(){const a=20+ +$('dd').value,c=4- +$('ss').value,x=+$('x').value,qe=(a-c)/2,pe=(a+c)/2;
+ let q=qe,pb=pe,ps=pe,gov=0,msg='',extra='';
+ if(mode==='free')msg=`The market clears at ${usd(pe)} with ${n1(qe)} bundles sold. Every trade worth making happens.`;
+ if(mode==='tax'){q=Math.max(0,(a-c-x)/2);pb=a-q;ps=c+q;gov=x*q;
+  msg=x===0?'No tax yet. Slide it up.':q===0?'The tax is so large that all trade stops.':`Buyers pay ${usd(pb)} and sellers keep ${usd(ps)}. Trade drops from ${n1(qe)} to ${n1(q)}.`}
+ if(mode==='ceil'){if(x>=pe)msg=`A ${usd(x)} ceiling sits at or above the market price of ${usd(pe)}, so nothing changes.`;
+  else{q=Math.max(0,x-c);pb=ps=x;const w=a-x;msg=`Buyers want ${n1(w)} and sellers offer ${n1(q)}. That is a shortage of ${n1(w-q)}.`;extra=[q,w]}}
+ if(mode==='floor'){if(x<=pe)msg=`A ${usd(x)} floor sits at or below the market price of ${usd(pe)}, so nothing changes.`;
+  else{q=Math.max(0,a-x);pb=ps=x;const o=x-c;msg=`Sellers offer ${n1(o)} and buyers take ${n1(q)}. That is a surplus of ${n1(o-q)}.`;extra=[q,o]}}
+ const cs=q?(a-pb)*q-q*q/2:0,pr=q?(ps-c)*q-q*q/2:0,dl=(qe-q)**2;
+ const M=26,g=chart(M,M,'Bundles a day','Price','Supply and demand for firewood. '+msg);
+ if(q>0)g.area([[0,a],[q,a-q],[q,pb],[0,pb]],'dem').area([[0,ps],[q,ps],[q,c+q],[0,c]],'sup');
+ if(gov>0)g.area([[0,pb],[q,pb],[q,ps],[0,ps]],'gov',.32);
+ if(dl>0.001)g.area([[q,a-q],[qe,pe],[q,c+q]],'loss',.55);
+ const dE=Math.min(M,a),sE=Math.min(M,M-c);
+ g.line([[Math.max(0,a-M),Math.min(M,a)],[dE,a-dE]],'dem').line([[0,c],[sE,c+sE]],'sup');
+ g.text(a-7,7,'Demand','d','start',10,0).text(sE,c+sE,'Supply','s','end',-22,10);
+ if(extra){g.line([[0,x],[extra[1],x]],'ink',1.6).line([[extra[0],x],[extra[0],0]],'soft',1,'3 3').line([[extra[1],x],[extra[1],0]],'soft',1,'3 3').dot(extra[0],x).dot(extra[1],x).ticks(extra[0]===extra[1]?[extra[0]]:extra,[x])}
+ else if(gov>0){g.guide(q,pb).guide(q,ps).dot(q,pb).dot(q,ps).ticks([q],pb-ps<1.8?[pb]:[pb,ps])}
+ else g.guide(qe,pe).dot(qe,pe).ticks([qe],[pe]);
+ g.put('g-market');$('say').textContent=fin(msg);
+ const sg=v=>(v>0?'+':v<0?'−':'')+Math.abs(v);$('dd-o').textContent=sg(+$('dd').value);$('ss-o').textContent=sg(+$('ss').value);$('x-o').textContent=usd(x);
+ $('nums').innerHTML=[['Buyers gain',cs],['Sellers gain',pr],['Government',gov],['Deadweight loss',dl]].map(r=>`<div><dt>${r[0]}</dt><dd>${usd(r[1])}</dd></div>`).join('')}
+function setMode(m){mode=m;document.querySelectorAll('.modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+ $('c-x').hidden=m==='free';if(lim[m]){const l=lim[m];$('x').min=l[0];$('x').max=l[1];$('x').value=l[2];$('x-name').textContent=l[3]}market()}
+document.querySelectorAll('.modes button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+['dd','ss','x'].forEach(i=>$(i).oninput=market);
+$('reset').onclick=()=>{$('dd').value=0;$('ss').value=0;setMode('free')};setMode('free');
+
+/* frontier */
+{const f=x=>20-x*x/20,a=[];for(let x=0;x<=20;x+=.5)a.push([x,f(x)]);
+ const g=chart(24,24,'Firewood, bundles','Bread, loaves','Bowed-out frontier from 20 loaves to 20 bundles');
+ g.line(a,'ink').line([[0,15],[10,15],[10,0]],'soft',1,'3 3').dot(10,15).dot(0,20).dot(20,0).dot(7,8,'soft').text(7,8,'Idle','m','start',9,4).text(18,18,'Out of reach','m','middle').text(10,15,'10 wood, 15 bread','','start',10,-4);
+ [10,20].forEach(x=>g.text(x,0,x,'m','middle',0,15));[15,20].forEach(y=>g.text(0,y,y,'m','end',-6,4));g.put('g-ppf')}
+/* externality */
+chart(16,24,'Bundles a day','Price','Social cost sits 4 dollars above supply. Best quantity 6, market quantity 8').area([[6,14],[8,16],[8,12]],'loss',.55).guide(8,12).guide(6,14)
+ .line([[0,20],[16,4]],'dem').line([[0,4],[16,20]],'sup').line([[0,8],[16,24]],'loss',2.2,'7 4').dot(8,12).dot(6,14).ticks([6,8],[12,14])
+ .text(16,4,'Demand','d','end',0,-34).text(16,20,'Supply','s','end',0,38).text(11.2,19.2,'Supply plus smoke','l','end',-14,-4).put('g-ext');
+/* monopoly */
+chart(22,22,'Quantity','Price','Monopoly sells 8 at 12 dollars, competition sells 16 at 4 dollars').area([[0,12],[8,12],[8,4],[0,4]],'gov',.28).area([[8,12],[16,4],[8,4]],'loss',.5)
+ .line([[8,12],[8,0]],'soft',1,'3 3').line([[16,4],[16,0]],'soft',1,'3 3').line([[0,20],[20,0]],'dem').line([[0,20],[10,0]],'dem',1.8,'6 4').line([[0,4],[22,4]],'sup').dot(8,12).dot(8,4).dot(16,4).ticks([8,16],[4,12])
+ .text(4,8,'Profit $64','','middle',-10,14).text(13,9,'Demand','d','start',-16,-14).text(22,4,'Marginal cost','s','end',0,-8).text(10,0,'Marginal','d','start',6,-21).text(10,0,'revenue','d','start',6,-7).text(10.6,6.2,'Loss','l','middle',-3,4).put('g-mono');
+
+/* firm: total cost 32 + 12q - 1.5q^2 + q^3/8, lowest ATC $12 at 8, lowest AVC $7.50 at 6 */
+const VC=q=>12*q-1.5*q*q+q**3/8,FC=32,AT=q=>(FC+VC(q))/q,AV=q=>VC(q)/q,MC=q=>12-3*q+.375*q*q;
+{let h='<thead><tr><th>Units</th><th>Fixed</th><th>Variable</th><th>Total</th><th>Average total</th></tr></thead><tbody>';
+ [0,2,4,6,8,10].forEach(q=>h+=`<tr><td>${q}</td><td>$32</td><td>${usd(VC(q))}</td><td>${usd(FC+VC(q))}</td><td>${q?usd(AT(q)):'—'}</td></tr>`);$('costs').innerHTML=h+'</tbody>'}
+function firm(){const p=+$('fp').value,run=p>=7.5,q=run?4+Math.sqrt(1.5*p-9)/.75:0,pf=run?p*q-FC-VC(q):-FC;
+ const S=(f,a,b)=>{const r=[];for(let x=a;x<=b+1e-9;x+=.1)if(f(x)<=22)r.push([x,f(x)]);return r};
+ const msg=!run?`Shut down. ${usd(p)} does not cover variable cost. The firm is out its $32 fixed cost and no more.`:Math.abs(pf)<.05?`Break even. It makes 8 and economic profit is zero.`:pf>0?`Make ${n1(q)}. Profit is ${usd(pf)}, so new firms will come in.`:`Make ${n1(q)} at a loss of ${usd(-pf)}. ${-pf<31.99?'Closing would cost $32, so keep running.':'Closing costs the same $32, so either choice stands.'}`;
+ const g=chart(13,22,'Units','Price and cost','Cost curves of 1 firm. '+msg);
+ if(run&&Math.abs(pf)>.05)g.area([[0,p],[q,p],[q,AT(q)],[0,AT(q)]],pf>0?'gov':'loss',.32);
+ g.line(S(AT,1,12.4),'ink').line(S(AV,.5,12.4),'soft',2,'6 4').line(S(MC,0,12),'sup').line([[0,p],[13,p]],'dem');
+ g.text(3,AT(3),'Average total','','start',9,2).text(13,AV(12.4),'Average','m','end',0,46).text(13,AV(12.4),'variable','m','end',0,60).text(10.4,MC(10.4),'Marginal cost','s','end',-10,2).text(13,p,'Price','d','end',0,p>16.5?-6:-6);
+ if(run)g.line([[q,p],[q,0]],'soft',1,'3 3').dot(q,p).ticks([q],[p]);else g.ticks([],[p]);
+ g.put('g-firm');$('fsay').textContent=fin(msg);$('fp-o').textContent=usd(p)}
+$('fp').oninput=firm;firm();
+
+/* competition gap: demand P=20-Q, cost $4, n equal sellers each choosing quantity (Cournot); 16 stands for the price-taking limit */
+function gap(){const n=+$('gn').value,many=n===16,q=many?16:16*n/(n+1),p=20-q,g=p-4;
+ const msg=many?'So many sellers that none has a say. Price meets marginal cost and the gap is gone.':`${n===1?'1 seller, a monopoly.':n+' equal sellers.'} Price is ${usd(p)} against a cost of $4, so the gap is ${usd(g)}.`;
+ const c=chart(22,22,'Quantity','Price','Price and marginal cost. '+msg);
+ c.area([[0,20],[q,p],[0,p]],'dem');if(!many)c.area([[0,p],[q,p],[q,4],[0,4]],'gov',.28).area([[q,p],[16,4],[q,4]],'loss',.5);
+ c.line([[0,20],[20,0]],'dem').line([[0,4],[22,4]],'sup').line([[q,Math.min(4,p)],[q,0]],'soft',1,'3 3');
+ if(!many)c.line([[0,p],[q,p]],'ink',1.6).line([[q,4],[q,p]],'ink',3).dot(q,4);
+ c.dot(q,p).ticks([q],p-4<1.6?[4]:[4,p]).text(3.4,16.6,'Demand','d','start',10,-4).text(22,4,'Marginal cost','s','end',0,-8);
+ if(g>=1.6)c.text(q,(p+4)/2,'Gap '+usd(g),'','end',-8,4);
+ c.put('g-gap');$('gsay').textContent=fin(msg);$('gn-o').textContent=many?'Many':n;
+ $('gnums').innerHTML=[['Buyers gain',q*q/2],['Sellers gain',g*q],['Deadweight loss',(16-q)**2/2],['Gap over price',null]].map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]===null?(g/p*100).toFixed(0)+'%':usd(r[1])}</dd></div>`).join('')}
+$('gn').oninput=gap;gap();
+
+/* elasticity */
+function el(){const [a,b,c,d]=['p1i','p2i','q1i','q2i'].map(i=>parseFloat($(i).value)),s=$('esay');
+ if(![a,b,c,d].every(v=>v>=0)||a===b||a+b===0||c+d===0){s.textContent=fin('Enter 2 different prices and 2 quantities, none below zero');return}
+ const dq=(d-c)/((c+d)/2),dp=(b-a)/((a+b)/2),raw=dq/dp,e=Math.abs(raw),r1=a*c,r2=b*d,k=Math.abs(e-1)<.005?'Unit elastic':e>1?'Elastic':'Inelastic';
+ s.textContent=fin(`${(e).toFixed(2)}. ${k}. Quantity moved ${Math.abs(dq*100).toFixed(1)}% and price moved ${Math.abs(dp*100).toFixed(1)}%. Revenue went from ${usd(r1)} to ${usd(r2)}.`+(raw>0?' Both moved the same way, so this reads as supply or a shift, not a demand curve.':''))}
+['p1i','p2i','q1i','q2i'].forEach(i=>$(i).oninput=el);el();
+
+/* questions */
+$('qs').innerHTML=[
+['You paid $40 for a concert and a better plan comes up that night. Does the $40 matter?','No. It is sunk. Compare only the night at the show with the night at the other plan.'],
+['Coffee gets dearer. What happens to demand for tea?','It rises. Tea is a substitute, so the entire demand curve for tea shifts right.'],
+['A frost hits orange groves. Did demand for oranges fall?','No. Supply moved left and price rose. Quantity demanded moved down along the same demand curve.'],
+['Buyers and sellers of a good both increase. What do you know for sure?','Quantity rises. Price could go either way, depending on which shift is larger.'],
+['Elasticity is 0.4 and you raise the price 10%. What happens to sales and revenue?','Sales go down about 4%. Price rose by more, so revenue rises.'],
+['Rent is capped above the going rate. What changes?','Nothing. A ceiling binds only below the market price.'],
+['A tax brings in $24 and leaves $4 of deadweight loss. How much did society lose?','$4. The $24 moved to government and still counts.'],
+['Your neighbor plants flowers the street enjoys. Too many flowers or too few?','Too few. The neighbor counts only his own enjoyment, so a positive externality is underproduced.'],
+['Why are storm sirens not sold house by house?','Everyone hears it whether they pay or not, and hearing it uses none of it up. A siren is a public good with free riders.'],
+['Average total cost is $10 and the next unit costs $8. Which way does the average go?','Down. A marginal cost below the average pulls it down.'],
+['Price is $9, average variable cost $7, average total cost $11. Run or close?','Run for now. Each unit covers its variable cost and puts $2 toward fixed cost. If it stays that way, leave in the long run.'],
+['What separates perfect from imperfect competition in 1 measure?','The gap between price and marginal cost. Perfect has none.'],
+['A monopolist finds where marginal revenue meets marginal cost. Is that point the price?','No. It gives quantity. Go straight up to the demand curve for price.']
+].map(q=>`<details class="q"><summary>${q[0]}</summary><p>${fin(q[1])}</p></details>`).join('');
+
+/* terms */
+const T={'Absolute advantage':'Making more with the same resources.','Average total cost':'Total cost divided by quantity.','Barrier to entry':'Anything that keeps new sellers out.','Coase theorem':'Clear rights and cheap bargaining let people settle an externality themselves.','Common resource':'Gets used up, and is open to all.','Comparative advantage':'Making a thing at a lower opportunity cost.','Complements':'Goods used together. When 1 gets dearer, demand for the other falls.','Consumer surplus':'What buyers would have paid minus what they paid.','Deadweight loss':'Gain that goes to no one because worthwhile trades did not happen.','Demand':'Quantity buyers want at every price.','Diminishing returns':'Each added worker adds less when another input is fixed.','Dominant strategy':'Best choice no matter what the other side does.','Economic profit':'Revenue minus explicit and implicit costs.','Economies of scale':'Average cost falls as the firm grows.','Elasticity':'% change in quantity over % change in price.','Equilibrium':'The price where quantity supplied equals quantity demanded.','Explicit cost':'A cost paid in money.','Externality':'A cost or benefit that lands on someone outside the trade.','Fixed cost':'Stays the same at any output in the short run.','Free rider':'Enjoys a good without paying for it.','Imperfect competition':'Any market where a seller has some say over price.','Implicit cost':'Income given up by using your own time or property.','Inferior good':'Demand falls when income rises.','Long run':'Enough time to change every input.','Marginal cost':'Added cost of 1 more unit.','Marginal revenue':'Added revenue from 1 more unit.','Market power':'Room to hold price above marginal cost.','Monopolistic competition':'Many sellers with products that differ.','Monopoly':'1 seller with no close substitute.','Nash equilibrium':'No player gains by changing course alone.','Normal good':'Demand rises when income rises.','Oligopoly':'A few large sellers who react to each other.','Opportunity cost':'The best thing given up.','Perfect competition':'Many sellers of the same product, each taking the market price.','Price ceiling':'Legal maximum price. Binds below equilibrium.','Price discrimination':'Charging buyers different prices for the same thing.','Price floor':'Legal minimum price. Binds above equilibrium.','Price taker':'A seller too small to move the market price.','Producer surplus':'What sellers took in minus the least they would accept.','Production possibilities frontier':'The most of 2 goods an economy can make.','Public good':'Not used up, and open to all.','Scarcity':'Limited resources and unlimited wants.','Seller pact':'Sellers who agree to act as 1 monopoly. A textbook or test calls it a cartel.','Short run':'At least 1 input is fixed.','Shortage':'Quantity demanded is above quantity supplied.','Shutdown point':'Lowest average variable cost. Below it, stop producing.','Substitutes':'Goods used in place of each other.','Sunk cost':'Already spent, with no way to return it.','Supply':'Quantity sellers offer at every price.','Surplus of goods':'Quantity supplied is above quantity demanded.','Tax incidence':'Who really bears the tax.','Variable cost':'Rises and falls with output.'};
+$('gl').innerHTML=Object.entries(T).map(([k,v])=>`<div><dt>${k}</dt><dd>${fin(v)}</dd></div>`).join('');
+$('find').oninput=e=>{const s=e.target.value.trim().toLowerCase();let n=0;[...$('gl').children].forEach(d=>{const h=!d.textContent.replace(/\u00a0/g,' ').toLowerCase().includes(s);d.hidden=h;n+=!h});$('none').hidden=n>0};
+
+document.querySelectorAll('header p,main p,main li,figcaption,footer').forEach(e=>{if(e.classList.contains('say')||e.querySelector('p,li,table,input,button,svg,details'))return;if(e.textContent.trim().split(/\s+/).length<7)return;const tw=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);let t=null;while(tw.nextNode())if(tw.currentNode.nodeValue.trim())t=tw.currentNode;if(!t)return;const w=t.nodeValue.replace(/\s+$/,'').split(' '),k=Math.min(TAIL,w.filter(Boolean).length);if(k<2)return;t.nodeValue=w.slice(0,-k).join(' ')+(w.length>k?' ':'')+w.slice(-k).join('\u00a0')});
+/* contents */
+const toc=$('toc'),wide=matchMedia('(min-width:960px)'),st=()=>{toc.open=wide.matches};st();wide.addEventListener('change',st);
+toc.addEventListener('click',e=>{if(e.target.tagName==='A'&&!wide.matches)toc.open=false});
+</script>
+</body></html>
