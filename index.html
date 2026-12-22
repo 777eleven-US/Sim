@@ -158,7 +158,7 @@ td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;fon
 .pv{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
 .pv[hidden],.ph[hidden],.phc[hidden],#pand[hidden]{display:none}
 .seg.sm button,.b.sm{min-height:40px;padding:0 12px;font-size:15px}
-.ph{position:relative;overflow:hidden;border-radius:10px;aspect-ratio:1.44;background:#0b0c0e;touch-action:manipulation;cursor:pointer}
+.ph{position:relative;overflow:hidden;overflow:clip;border-radius:10px;aspect-ratio:1.44;background:#0b0c0e;touch-action:manipulation;cursor:pointer}
 /* the camera: a window onto the photo, set by camera() in photo px. The photo layer itself is resized, so it stays sharp. The sky carries on above the photo, in the colours of its own top row */
 .phw{position:absolute;left:0;top:0;width:100%;height:100%;transition:left .5s cubic-bezier(.3,.7,.2,1),top .5s cubic-bezier(.3,.7,.2,1),width .5s cubic-bezier(.3,.7,.2,1),height .5s cubic-bezier(.3,.7,.2,1)}
 #sky{position:absolute;left:0;bottom:calc(100% - 24/1280*100%);width:100%;height:calc(194/1280*100%);background-size:100% 100%;pointer-events:none}
@@ -179,13 +179,14 @@ td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;fon
 #lib:hover .g1,#lib:focus-visible .g1{transform:translateY(-5px)}
 #lib:hover .g3,#lib:focus-visible .g3{transform:translateY(4px)}
 #lib[hidden]{display:none}
-#mus{position:absolute;left:calc((var(--mx,937) + 215)/16*1%);top:calc(var(--my,28)/12.8*1%);width:max(3.3%,20px);padding:0;border:0;background:none;transform:translate(-50%,-112%);transition:transform .18s;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#mus{position:absolute;right:16px;top:14px;z-index:3;width:clamp(20px,4%,32px);padding:0;border:0;background:none;transition:transform .18s;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #mus::before{content:"";position:absolute;left:50%;top:50%;width:max(100%,48px);height:max(100%,44px);transform:translate(-50%,-50%)}
 #mus svg{position:relative;display:block;width:100%;height:auto;overflow:visible}
-#mus:hover,#mus:focus-visible{transform:translate(-50%,-118%) scale(1.08)}
-#mus:active{transform:translate(-50%,-112%) scale(.96)}
+#mus:hover,#mus:focus-visible{transform:scale(1.08)}
+#mus:active{transform:scale(.96)}
 #mus:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:6px}
 #mus[hidden]{display:none}
+@media(max-height:480px){#lib{width:16px}}
 #mus .wv{transform-box:fill-box;transform-origin:center;transition:transform .22s}
 #mus:hover .wv:nth-of-type(odd),#mus:focus-visible .wv:nth-of-type(odd){transform:scaleY(1.18)}
 #mus:hover .wv:nth-of-type(even),#mus:focus-visible .wv:nth-of-type(even){transform:scaleY(.82)}
@@ -227,7 +228,7 @@ body.mus{padding-bottom:calc(52px + env(safe-area-inset-bottom))}
 /* tablet: slimmer page sides, so the panel gets the width */
 @media(min-width:760px) and (max-width:1180px){.band{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}}
 /* phone: the panel runs the full width of the screen */
-@media(max-width:759px){.main .ph{margin-inline:calc(-10px - max(4vw,16px));border-radius:0}#lib{width:17px}#mus{width:17px}}
+@media(max-width:759px){.main .ph{margin-inline:calc(-10px - max(4vw,16px));border-radius:0}#lib{width:17px}}
 /* tablet and wider: the flow tabs, panel, step, controls, numbers and pattern map fit on one screen */
 @media(min-width:760px){
 header.band{padding-top:clamp(12px,1.4vw,20px);padding-bottom:clamp(14px,1.8vw,24px)}
@@ -382,6 +383,7 @@ header.band .fsub{grid-column:1/-1;order:3;margin-top:2px}
           <button type="button" class="b sm" id="lbb" aria-pressed="true">Labels</button>
         </div>
         <div class="ph" id="ph" hidden>
+            <button type="button" id="mus" aria-label="Background music" title="Background music" aria-expanded="false" aria-controls="mbar"><svg viewBox="2 0 114 92" aria-hidden="true"><defs><linearGradient id="mnA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7ba3"/><stop offset="1" stop-color="#0b2a44"/></linearGradient></defs><g class="wv"><path d="M19 35l6 -6V55l-6 6Z" fill="#0b2a44"/><path d="M6 35l6 -6h13l-6 6Z" fill="#c9f1ff"/><path d="M6 35h13V61h-13Z" fill="url(#mnA)" stroke="#e9fbff" stroke-width="2.200" stroke-linejoin="round"/></g><g class="wv"><path d="M40 22l6 -6V68l-6 6Z" fill="#0b2a44"/><path d="M27 22l6 -6h13l-6 6Z" fill="#c9f1ff"/><path d="M27 22h13V74h-13Z" fill="url(#mnA)" stroke="#e9fbff" stroke-width="2.200" stroke-linejoin="round"/></g><g class="wv"><path d="M61 9l6 -6V81l-6 6Z" fill="#0b2a44"/><path d="M48 9l6 -6h13l-6 6Z" fill="#c9f1ff"/><path d="M48 9h13V87h-13Z" fill="url(#mnA)" stroke="#e9fbff" stroke-width="2.200" stroke-linejoin="round"/></g><g class="wv"><path d="M82 26l6 -6V64l-6 6Z" fill="#0b2a44"/><path d="M69 26l6 -6h13l-6 6Z" fill="#c9f1ff"/><path d="M69 26h13V70h-13Z" fill="url(#mnA)" stroke="#e9fbff" stroke-width="2.200" stroke-linejoin="round"/></g><g class="wv"><path d="M103 38l6 -6V52l-6 6Z" fill="#0b2a44"/><path d="M90 38l6 -6h13l-6 6Z" fill="#c9f1ff"/><path d="M90 38h13V58h-13Z" fill="url(#mnA)" stroke="#e9fbff" stroke-width="2.200" stroke-linejoin="round"/></g></svg></button>
           <div class="phw" id="phw"><div class="phz" id="phz">
             <img id="vw" alt="" aria-hidden="true" draggable="false"><div id="sky" aria-hidden="true"></div>
             <img id="phi" alt="Instrument panel of a Cessna 150G, with the active control ringed" width="1600" height="1280" draggable="false">
@@ -389,7 +391,6 @@ header.band .fsub{grid-column:1/-1;order:3;margin-top:2px}
             <svg id="phl" viewBox="0 0 1600 1280" aria-hidden="true"></svg>
             <svg id="pho" viewBox="0 0 1600 1280" aria-hidden="true"></svg>
             <a id="lib" href="https://777eleven-us.github.io/Sim/library/" aria-label="Study library" title="Study library"><svg viewBox="4 0 112 86" aria-hidden="true"><defs><linearGradient id="lkA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f86ab" stop-opacity=".95"/><stop offset="1" stop-color="#0f3553" stop-opacity=".95"/></linearGradient><linearGradient id="lkB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2c678a" stop-opacity=".9"/><stop offset="1" stop-color="#0b2a44" stop-opacity=".92"/></linearGradient></defs><g class="gl g3"><path d="M8 56L60 78L60 84L8 62Z" fill="#1d4a6b" fill-opacity=".92"/><path d="M112 56L60 78L60 84L112 62Z" fill="#0e2c45" fill-opacity=".95"/><path d="M60 34L112 56L60 78L8 56Z" fill="url(#lkB)"/><path d="M8 56L60 78L112 56" fill="none" stroke="#e9fbff" stroke-width="2.6" stroke-linejoin="round"/><path d="M8 56L60 34L112 56" fill="none" stroke="#a9dcee" stroke-width="1.4" stroke-linejoin="round"/></g><g class="gl g2"><path d="M8 40L60 62L60 68L8 46Z" fill="#1d4a6b" fill-opacity=".92"/><path d="M112 40L60 62L60 68L112 46Z" fill="#0e2c45" fill-opacity=".95"/><path d="M60 18L112 40L60 62L8 40Z" fill="url(#lkB)"/><path d="M8 40L60 62L112 40" fill="none" stroke="#e9fbff" stroke-width="2.6" stroke-linejoin="round"/><path d="M8 40L60 18L112 40" fill="none" stroke="#a9dcee" stroke-width="1.4" stroke-linejoin="round"/></g><g class="gl g1"><path d="M8 24L60 46L60 52L8 30Z" fill="#1d4a6b" fill-opacity=".92"/><path d="M112 24L60 46L60 52L112 30Z" fill="#0e2c45" fill-opacity=".95"/><path d="M60 2L112 24L60 46L8 24Z" fill="url(#lkA)"/><path d="M8 24L60 46L112 24" fill="none" stroke="#e9fbff" stroke-width="2.6" stroke-linejoin="round"/><path d="M8 24L60 2L112 24" fill="none" stroke="#a9dcee" stroke-width="1.4" stroke-linejoin="round"/><g fill="none" stroke="#f4fdff" stroke-width="3" stroke-linecap="round"><path d="M36 25L62 14M47 30L83 15M59 35L78 27"/></g></g></svg></a>
-            <button type="button" id="mus" aria-label="Background music" title="Background music" aria-expanded="false" aria-controls="mbar"><svg viewBox="2 0 114 92" aria-hidden="true"><defs><linearGradient id="mnA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7ba3"/><stop offset="1" stop-color="#0b2a44"/></linearGradient></defs><g class="wv"><path d="M19 35l6 -6V55l-6 6Z" fill="#0b2a44"/><path d="M6 35l6 -6h13l-6 6Z" fill="#c9f1ff"/><path d="M6 35h13V61h-13Z" fill="url(#mnA)" stroke="#e9fbff" stroke-width="2.200" stroke-linejoin="round"/></g><g class="wv"><path d="M40 22l6 -6V68l-6 6Z" fill="#0b2a44"/><path d="M27 22l6 -6h13l-6 6Z" fill="#c9f1ff"/><path d="M27 22h13V74h-13Z" fill="url(#mnA)" stroke="#e9fbff" stroke-width="2.200" stroke-linejoin="round"/></g><g class="wv"><path d="M61 9l6 -6V81l-6 6Z" fill="#0b2a44"/><path d="M48 9l6 -6h13l-6 6Z" fill="#c9f1ff"/><path d="M48 9h13V87h-13Z" fill="url(#mnA)" stroke="#e9fbff" stroke-width="2.200" stroke-linejoin="round"/></g><g class="wv"><path d="M82 26l6 -6V64l-6 6Z" fill="#0b2a44"/><path d="M69 26l6 -6h13l-6 6Z" fill="#c9f1ff"/><path d="M69 26h13V70h-13Z" fill="url(#mnA)" stroke="#e9fbff" stroke-width="2.200" stroke-linejoin="round"/></g><g class="wv"><path d="M103 38l6 -6V52l-6 6Z" fill="#0b2a44"/><path d="M90 38l6 -6h13l-6 6Z" fill="#c9f1ff"/><path d="M90 38h13V58h-13Z" fill="url(#mnA)" stroke="#e9fbff" stroke-width="2.200" stroke-linejoin="round"/></g></svg></button>
           </div></div>
         </div>
         <p class="phc" id="phc" aria-live="polite" hidden></p>
@@ -1707,7 +1708,7 @@ function applyView(){
   $('xrb').hidden=!ph;$('xrb').setAttribute('aria-pressed',String(!!S.xray));$('ph').classList.toggle('solid',!S.xray);
   $('lbb').hidden=!ph;$('lbb').setAttribute('aria-pressed',String(!!S.labels));
   const im=$('phi'),pn=PAN[S.ac];if(ph&&im.dataset.on!==S.ac&&pn[0]&&pn[0].length>99){im.src=pn[0];im.alt='Instrument panel of a '+pn[1]+', with the active control ringed';if(xr0===null)xr0=$('phx').innerHTML;$('phx').innerHTML=S.ac==='172F'?'<image href="'+window.PANELX+'" x="0" y="0" width="1600" height="1280" preserveAspectRatio="none"/><g transform="scale('+KF+') translate(0 101)"><radialGradient id="blk3" cx=".62" cy=".4" r=".75"><stop offset="0" stop-color="#363c46"/><stop offset=".55" stop-color="#20252d"/><stop offset="1" stop-color="#14181f"/></radialGradient><circle cx="955.5" cy="605" r="64" fill="url(#blk3)"/><circle cx="953" cy="768.5" r="62" fill="url(#blk3)"/>'+CARDF+'</g>':xr0;im.dataset.on=S.ac}
-  const lb=$('lib'),sm=S.ac==='172F'?[882,42]:[908,33];if(PAN[S.ac]&&$('vw').dataset.on!==S.ac){$('vw').src=VIEWOUT[S.ac];$('vw').dataset.on=S.ac}for(const q of [lb,$('mus')]){q.style.setProperty('--mx',sm[0]);q.style.setProperty('--my',sm[1])}$('sky').style.backgroundImage='url('+(S.ac==='172F'?SKY[1]:SKY[0])+')'
+  const lb=$('lib'),sm=S.ac==='172F'?[882,42]:[908,33];if(PAN[S.ac]&&$('vw').dataset.on!==S.ac){$('vw').src=VIEWOUT[S.ac];$('vw').dataset.on=S.ac}lb.style.setProperty('--mx',sm[0]);lb.style.setProperty('--my',sm[1]);$('sky').style.backgroundImage='url('+(S.ac==='172F'?SKY[1]:SKY[0])+')'
 }
 const pickFind=n=>{const m=S.find.miss,pool=Object.keys(HS2).filter(k=>HS2[k].q),out=[],wt=k=>1+2*(m[k]||0);
   while(out.length<n&&pool.length){let r=Math.random()*pool.reduce((a,k)=>a+wt(k),0),ix=pool.length-1;for(let i=0;i<pool.length;i++){r-=wt(pool[i]);if(r<=0){ix=i;break}}out.push(pool.splice(ix,1)[0])}
@@ -1907,7 +1908,7 @@ $('fdb').addEventListener('click',()=>{if(fd)fdQuit();else fdStart()});
 // Icon opens the bar, then tucks it away and brings it back with the music still going. The x stops it
 {const mb=$('mbar'),mi=$('mus'),show=on=>{mb.classList.toggle('off',!on);mb.inert=!on;document.body.classList.toggle('mus',on);mi.setAttribute('aria-expanded',on)};
 mi.addEventListener('click',()=>{if(mb.hidden){const f=document.createElement('iframe');f.title='A Dynamic Presence, by Byron Metcalf and Shane Morris, on Bandcamp';f.allow='autoplay';f.referrerPolicy='no-referrer';f.src='https://bandcamp.com/EmbeddedPlayer/size=small/bgcol=333333/linkcol=ffffff/artwork=none/track=909063326/transparent=true/';mb.prepend(f);mb.hidden=false;show(true)}else show(mb.classList.contains('off'))});
-$('mbx').addEventListener('click',()=>{const f=mb.querySelector('iframe');if(f)f.remove();show(false);mb.hidden=true;mi.focus()})}
+$('mbx').addEventListener('click',()=>{const f=mb.querySelector('iframe');if(f)f.remove();show(false);mb.hidden=true;mi.focus({preventScroll:true})})}
 $('ph').addEventListener('click',e=>{if(e.target.closest('#lib,#mus'))return;const r=$('phi').getBoundingClientRect();if(!r.width||!r.height)return;const x=(e.clientX-r.left)/r.width*IW,y=(e.clientY-r.top)/r.height*IH,hit=hitAt(x,y);if(fd){fdTap(x,y,hit);return}tapN=hit;drawPhoto()});
 const hIdx=()=>F.findIndex(f=>f.id===location.hash.slice(1));
 window.addEventListener('hashchange',()=>{const k=hIdx();if(k>=0&&k!==fi)pick(k)});
